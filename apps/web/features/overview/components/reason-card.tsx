@@ -7,6 +7,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card"
+import { MutedText } from "@/components/ui/typography"
 
 import type { Reason } from "../content"
 
@@ -29,7 +30,7 @@ export function ReasonCard({ reason }: { reason: Reason }) {
             <p className="mb-1 text-xs font-medium tracking-wide text-foreground/70 uppercase">
               vs. SPA + Spring Boot
             </p>
-            <p className="text-muted-foreground">{reason.comparison}</p>
+            <MutedText>{reason.comparison}</MutedText>
           </div>
         )}
         {reason.docs && (

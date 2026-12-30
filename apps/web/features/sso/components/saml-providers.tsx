@@ -33,6 +33,7 @@ import {
   EmptyTitle,
 } from "@/components/ui/empty"
 import { Skeleton } from "@/components/ui/skeleton"
+import { BodyText } from "@/components/ui/typography"
 import { orpc } from "@/lib/orpc"
 
 import { CopyField } from "./copy-field"
@@ -44,7 +45,7 @@ export function SamlProviders() {
 
   if (isPending) return <Skeleton className="h-40 w-full" />
   if (isError) {
-    return <p className="text-sm text-destructive">{error.message}</p>
+    return <BodyText className="text-destructive">{error.message}</BodyText>
   }
   if (data.length === 0) {
     return (

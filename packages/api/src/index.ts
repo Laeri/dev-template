@@ -29,6 +29,7 @@ export type ApiClient = ContractRouterClient<Contract>
 export type ApiInputs = InferContractRouterInputs<Contract>
 export type ApiOutputs = InferContractRouterOutputs<Contract>
 
+export * from "./schemas/pagination"
 export * from "./schemas/settings"
 export * from "./schemas/setup"
 export * from "./schemas/sso"

@@ -13,6 +13,7 @@ import {
 import { Input } from "@/components/ui/input"
 import { Kbd } from "@/components/ui/kbd"
 import { Separator } from "@/components/ui/separator"
+import { BodyText, H1, MutedText } from "@/components/ui/typography"
 
 import {
   commands,
@@ -124,24 +125,24 @@ function Hero({
   return (
     <section className="flex flex-col items-start gap-5">
       <Badge variant="secondary">pnpm · Turborepo · Next.js 16</Badge>
-      <h1 className="max-w-2xl text-4xl font-semibold tracking-tight text-balance">
+      <H1 className="max-w-2xl text-4xl tracking-tight text-balance">
         A full-stack Next.js monorepo, ready to build on
-      </h1>
-      <p className="max-w-2xl text-balance text-muted-foreground">
+      </H1>
+      <MutedText className="max-w-2xl text-base text-balance">
         Type-safe API, database, authentication with an admin section, optional
         TOTP and SAML, transactional email and every shadcn/ui component, wired
         together. This page explains what is included and why. It lives in{" "}
         <Code>apps/web/features/overview</Code>; replace it with your own
         landing page.
-      </p>
+      </MutedText>
       {!setupDone && (
-        <p className="rounded-lg border bg-muted/50 px-3 py-2 text-sm">
+        <BodyText className="rounded-lg border bg-muted/50 px-3 py-2">
           No admin account exists yet. Create one at{" "}
           <Link href="/setup" className="font-medium underline">
             /setup
           </Link>{" "}
           to unlock the rest of the app.
-        </p>
+        </BodyText>
       )}
       <div className="flex flex-wrap gap-3">
         <Button asChild>
@@ -173,9 +174,9 @@ function Hero({
           </li>
         ))}
       </ul>
-      <p className="text-xs text-muted-foreground">
+      <MutedText className="text-xs">
         Press <Kbd>d</Kbd> to toggle dark mode.
-      </p>
+      </MutedText>
     </section>
   )
 }
@@ -190,7 +191,7 @@ function GettingStarted() {
         description="Run these from the repo root, or open the repo in the dev container and run pnpm dev."
       >
         <Pre>{commands}</Pre>
-        <p className="text-sm text-muted-foreground">
+        <MutedText>
           Mailpit (captured emails) runs on{" "}
           <a
             href="http://localhost:8025"
@@ -202,7 +203,7 @@ function GettingStarted() {
           </a>
           . Email previews: <Code>pnpm email:dev</Code> on :3001. Database
           browser: <Code>pnpm db:studio</Code>.
-        </p>
+        </MutedText>
       </Section>
 
       <Section
@@ -495,9 +496,9 @@ function Background() {
       title="When SPA + Spring Boot still fits"
       description="Every reason above compares this template with a separate SPA and a Spring Boot API. That setup is still the better choice in some cases."
     >
-      <p className="max-w-3xl rounded-lg border bg-muted/50 px-4 py-3 text-sm text-muted-foreground">
+      <MutedText className="max-w-3xl rounded-lg border bg-muted/50 px-4 py-3">
         {springBootFit}
-      </p>
+      </MutedText>
     </Section>
   )
 }

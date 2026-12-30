@@ -124,3 +124,29 @@
     @apply bg-background text-foreground;
   }
 }
+
+/* Tailwind's theme variables provide the type scale. Utilities can override
+   these defaults without changing the semantic heading level. */
+@layer components {
+  .type-h1 {
+    @apply font-heading text-2xl font-semibold;
+  }
+  .type-h2 {
+    @apply font-heading text-lg font-medium;
+  }
+  .type-h3 {
+    @apply font-heading text-base font-semibold;
+  }
+  .type-h4 {
+    @apply font-heading text-sm font-semibold;
+  }
+  .type-h5 {
+    @apply font-heading text-sm font-medium;
+  }
+  .type-h6 {
+    @apply font-heading text-xs font-medium;
+  }
+  .type-body {
+    @apply text-sm;
+  }
+}

@@ -11,13 +11,13 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@orpc/contract": "^1.16.1",
+    "@orpc/contract": "^1.17.4",
     "zod": "^4.6.7"
   },
   "devDependencies": {
     "@workspace/eslint-config": "workspace:*",
     "@workspace/typescript-config": "workspace:*",
-    "eslint": "^10.14.0",
-    "typescript": "^5.9.3"
+    "eslint": "^10.17.0",
+    "typescript": "^7.1.2"
   }
 }

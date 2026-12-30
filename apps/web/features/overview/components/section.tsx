@@ -1,6 +1,8 @@
 import { cn } from "cn"
 import type { LucideIcon } from "lucide-react"
 
+import { H2, H3, MutedText } from "@/components/ui/typography"
+
 /** A top-level section of the overview, linked from the sidebar. */
 export function Section({
   id,
@@ -31,16 +33,14 @@ export function Section({
             {eyebrow}
           </p>
         )}
-        <h2 className="flex items-center gap-2 text-xl font-semibold tracking-tight">
+        <H2 className="flex items-center gap-2 text-xl font-semibold tracking-tight">
           {Icon && (
             <Icon className="size-5 text-muted-foreground" aria-hidden />
           )}
           {title}
-        </h2>
+        </H2>
         {description && (
-          <p className="max-w-3xl text-sm text-muted-foreground">
-            {description}
-          </p>
+          <MutedText className="max-w-3xl">{description}</MutedText>
         )}
       </div>
       {children}
@@ -51,6 +51,6 @@ export function Section({
 /** A heading inside a section. */
 export function SubHeading({ children }: { children: React.ReactNode }) {
   return (
-    <h3 className="text-sm font-medium text-muted-foreground">{children}</h3>
+    <H3 className="text-sm font-medium text-muted-foreground">{children}</H3>
   )
 }

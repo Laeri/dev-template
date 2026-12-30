@@ -14,6 +14,7 @@ import {
   CardTitle,
 } from "@/components/ui/card"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import { MutedText } from "@/components/ui/typography"
 import { orpc } from "@/lib/orpc"
 import { safeRedirectPath } from "@/lib/safe-redirect"
 
@@ -74,9 +75,7 @@ export function SignInForm() {
         )}
       </CardContent>
       <CardFooter>
-        <p className="text-sm text-muted-foreground">
-          No account? Ask an administrator to create one.
-        </p>
+        <MutedText>No account? Ask an administrator to create one.</MutedText>
       </CardFooter>
     </Card>
   )

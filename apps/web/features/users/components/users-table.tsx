@@ -42,6 +42,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table"
+import { BodyText } from "@/components/ui/typography"
 import { orpc } from "@/lib/orpc"
 
 const features = tableFeatures({
@@ -139,7 +140,7 @@ export function UsersTable({ currentUserId }: { currentUserId: string }) {
   })
 
   if (isError) {
-    return <p className="text-sm text-destructive">{error.message}</p>
+    return <BodyText className="text-destructive">{error.message}</BodyText>
   }
 
   return (

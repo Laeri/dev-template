@@ -23,6 +23,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table"
+import { BodyText } from "@/components/ui/typography"
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 import {
   columnFilteringFeature,
@@ -45,9 +46,12 @@ import {
   ArrowUpIcon,
   MoreHorizontalIcon,
 } from "lucide-react"
+import { useQueryStates } from "nuqs"
+import { useEffect, useMemo } from "react"
 import { toast } from "sonner"
 
 import { orpc } from "@/lib/orpc"
+import { paginationSearchParams } from "@/lib/search-params"
 
 import { priorityLabels, statusLabels } from "../task-options"
 
@@ -105,6 +109,13 @@ const columns = helper.columns([
 const emptyTasks: Task[] = []
 
 export function TasksTable() {
+  const [{ page, limit }, setPagination] = useQueryStates(
+    paginationSearchParams
+  )
+  const pagination = useMemo(
+    () => ({ pageIndex: page - 1, pageSize: limit }),
+    [page, limit]
+  )
   const { data, isPending, isError, error } = useQuery(
     orpc.task.list.queryOptions()
   )
@@ -114,14 +125,30 @@ export function TasksTable() {
     columns,
     data: data ?? emptyTasks,
     globalFilterFn: "includesString",
+    autoResetPageIndex: false,
+    state: { pagination },
+    onPaginationChange: (updater) => {
+      const next = typeof updater === "function" ? updater(pagination) : updater
+      void setPagination(
+        { page: next.pageIndex + 1, limit: next.pageSize },
+        { history: "push" }
+      )
+    },
     initialState: {
       sorting: [{ id: "createdAt", desc: true }],
-      pagination: { pageIndex: 0, pageSize: 10 },
     },
   })
 
+  // Wait for the query before correcting stale links or an emptied last page.
+  const pageCount = Math.max(table.getPageCount(), 1)
+  useEffect(() => {
+    if (data && page > pageCount) {
+      void setPagination({ page: pageCount })
+    }
+  }, [data, page, pageCount, setPagination])
+
   if (isError) {
-    return <p className="text-sm text-destructive">{error.message}</p>
+    return <BodyText className="text-destructive">{error.message}</BodyText>
   }
 
   return (
@@ -129,7 +156,10 @@ export function TasksTable() {
       <Input
         placeholder="Search tasks…"
         value={String(table.state.globalFilter ?? "")}
-        onChange={(e) => table.setGlobalFilter(e.target.value)}
+        onChange={(e) => {
+          table.setGlobalFilter(e.target.value)
+          if (page !== 1) void setPagination({ page: 1 })
+        }}
         className="max-w-xs"
       />
       <div className="rounded-md border">
@@ -191,14 +221,13 @@ export function TasksTable() {
       </div>
       <div className="flex items-center justify-end gap-2">
         <span className="mr-auto text-sm text-muted-foreground">
-          Page {table.state.pagination.pageIndex + 1} of{" "}
-          {Math.max(table.getPageCount(), 1)}
+          {isPending ? "Loading…" : `Page ${page} of ${pageCount}`}
         </span>
         <Button
           variant="outline"
           size="sm"
           onClick={() => table.previousPage()}
-          disabled={!table.getCanPreviousPage()}
+          disabled={isPending || !table.getCanPreviousPage()}
         >
           Previous
         </Button>

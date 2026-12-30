@@ -5,6 +5,7 @@ import { CreateTaskDialog } from "@/features/tasks/components/create-task-dialog
 import { TasksTable } from "@/features/tasks/components/tasks-table"
 import { Avatar, AvatarFallback } from "@/components/ui/avatar"
 import { Button } from "@/components/ui/button"
+import { BodyText, H1, MutedText } from "@/components/ui/typography"
 import { requireSession } from "@/lib/session"
 
 export default async function DashboardPage() {
@@ -17,8 +18,8 @@ export default async function DashboardPage() {
           <AvatarFallback>{user.name.slice(0, 2).toUpperCase()}</AvatarFallback>
         </Avatar>
         <div className="mr-auto">
-          <p className="text-sm font-medium">{user.name}</p>
-          <p className="text-xs text-muted-foreground">{user.email}</p>
+          <BodyText className="font-medium">{user.name}</BodyText>
+          <MutedText className="text-xs">{user.email}</MutedText>
         </div>
         {user.role === "admin" && (
           <Button variant="outline" size="sm" asChild>
@@ -29,7 +30,7 @@ export default async function DashboardPage() {
       </header>
       <main className="flex flex-col gap-4">
         <div className="flex items-center justify-between">
-          <h1 className="text-2xl font-semibold">Tasks</h1>
+          <H1>Tasks</H1>
           <CreateTaskDialog />
         </div>
         <TasksTable />
