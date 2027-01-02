@@ -10,6 +10,7 @@ export default defineConfig({
   dialect: "postgresql",
   casing: "snake_case",
   dbCredentials: {
-    url: process.env.DATABASE_URL!,
+    // Unset is fine for `db:generate`, which does not connect.
+    url: process.env.DATABASE_URL ?? "",
   },
 })

@@ -31,11 +31,12 @@ export function SignInForm() {
     if (error) toast.error("Single sign-on failed. Please try again.")
   }, [error])
 
+  const passwordForm = <PasswordSignInForm callbackUrl={callbackUrl} />
   const tabs = [
     {
       value: "password",
       label: "Password",
-      content: <PasswordSignInForm callbackUrl={callbackUrl} />,
+      content: passwordForm,
     },
     ...(methods.data?.sso
       ? [
@@ -56,7 +57,7 @@ export function SignInForm() {
       </CardHeader>
       <CardContent>
         {tabs.length === 1 ? (
-          tabs[0]!.content
+          passwordForm
         ) : (
           <Tabs defaultValue="password">
             <TabsList className="w-full">

@@ -90,7 +90,8 @@ export const ssoRouter = {
       }
 
       const created = await findProvider(input.providerId)
-      return toSamlProvider(created!)
+      if (!created) throw new Error("SAML provider not found after creation")
+      return toSamlProvider(created)
     }),
 
   remove: os.sso.remove.use(adminOnly).handler(async ({ input, errors }) => {

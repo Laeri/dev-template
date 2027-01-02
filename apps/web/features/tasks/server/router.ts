@@ -30,7 +30,8 @@ export const taskRouter = {
       .insert(schema.task)
       .values({ ...input, userId: context.user.id })
       .returning(taskColumns)
-    return created!
+    if (!created) throw new Error("Task insert returned no row")
+    return created
   }),
 
   update: os.task.update

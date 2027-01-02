@@ -37,4 +37,10 @@ export const nextJsConfig = [
     },
   },
   pluginReactHooks.configs.flat.recommended,
+  {
+    rules: {
+      // Existing shadcn code (carousel, use-mobile) does this on mount.
+      "react-hooks/set-state-in-effect": "warn",
+    },
+  },
 ]

@@ -1,6 +1,6 @@
 "use client"
 
-import type { Task, TaskStatus } from "@workspace/api"
+import { taskStatusSchema, type Task } from "@workspace/api"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import {
@@ -283,7 +283,10 @@ function TaskActions({ task }: { task: Task }) {
         <DropdownMenuRadioGroup
           value={task.status}
           onValueChange={(status) =>
-            updateTask.mutate({ id: task.id, status: status as TaskStatus })
+            updateTask.mutate({
+              id: task.id,
+              status: taskStatusSchema.parse(status),
+            })
           }
         >
           {Object.entries(statusLabels).map(([value, label]) => (

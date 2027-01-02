@@ -28,5 +28,6 @@ export async function updateAppSettings(values: Partial<AppSettings>) {
     .returning({
       requireAdminTwoFactor: schema.appSettings.requireAdminTwoFactor,
     })
-  return row!
+  if (!row) throw new Error("App settings upsert returned no row")
+  return row
 }

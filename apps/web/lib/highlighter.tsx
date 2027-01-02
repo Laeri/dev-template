@@ -50,6 +50,10 @@ function getHighlighter() {
   return highlighter
 }
 
+function isLanguage(name: string): name is keyof typeof languages {
+  return name in languages
+}
+
 function getLanguage(language: string) {
   const name = language.toLowerCase()
 
@@ -57,11 +61,24 @@ function getLanguage(language: string) {
     return name
   }
 
-  if (name in languages) {
-    return name as keyof typeof languages
+  if (isLanguage(name)) {
+    return name
   }
 
   return aliases[name] ?? null
+}
+
+function isCustomProperty(name: string): name is `--${string}` {
+  return name.startsWith("--")
+}
+
+// With `defaultColor: false`, shiki only sets CSS custom properties.
+function toStyle(htmlStyle: Record<string, string> = {}) {
+  const style: React.CSSProperties = {}
+  for (const [name, value] of Object.entries(htmlStyle)) {
+    if (isCustomProperty(name)) style[name] = value
+  }
+  return style
 }
 
 // Loads a language and returns a highlighter for it, or null for a language
@@ -103,7 +120,7 @@ export async function loadHighlighter(language: string) {
           line.map((token, index) => (
             <span
               key={index}
-              style={token.htmlStyle as React.CSSProperties}
+              style={toStyle(token.htmlStyle)}
               className="text-(--shiki-light) dark:text-(--shiki-dark)"
             >
               {token.content}

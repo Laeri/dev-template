@@ -62,7 +62,8 @@ export const userRouter = {
         .select()
         .from(schema.user)
         .where(eq(schema.user.id, user.id))
-      return toAdminUser(created!, ["credential"])
+      if (!created) throw new Error("User not found after creation")
+      return toAdminUser(created, ["credential"])
     }),
 
   remove: os.user.remove
